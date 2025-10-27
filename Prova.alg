@@ -1,36 +1,38 @@
-algoritmo "Avaliação_zé"
-// Disciplina : Linguagem e Lógica de ProgramaÃ§Ã£o
+algoritmo "Avaliacao_z"
+// Disciplina : Linguagem e Lógica de Programação
 // Professor  : [Nome do Professor]
-// DescriÃ§Ã£o  : Sistema com menu para cadastro de produtos, vendas e relatÃ³rios
+// Descrição  : Sistema com menu para cadastro de produtos, vendas e relatórios
 // Autor(a)   : [Seu nome]
 // Data atual : 21/10/2025
 
 var
     opc, i, indiceVenda: inteiro
     saida: inteiro
-    nomeProduto: vetor[0..100] de caractere
-    qtdProduto: vetor[0..100] de inteiro
-    valorProduto: vetor[0..100] de real
+    nomeProduto: vetor[1..100] de caractere
+    qtdProduto: vetor[1..100] de inteiro
+    valorProduto: vetor[1..100] de real
 
-    nomeVenda: vetor[0..100] de caractere
-    qtdVendida: vetor[0..100] de inteiro
-    valorVenda: vetor[0..100] de real
+    nomeVenda: vetor[1..100] de caractere
+    qtdVendida: vetor[1..100] de inteiro
+    valorVenda: vetor[1..100] de real
 
     totalProdutos, totalVendas: inteiro
     totalDiario: real
 
 inicio
-
     saida <- 1
-    totalProdutos <- 1
-    totalVendas <- 1
-    totalDiario <- 1
+    totalProdutos <- 0
+    totalVendas <- 0
+    totalDiario <- 0
 
     enquanto (saida <> 0) faca
+        escreval()
         escreval("============ MENU ============")
         escreval("1 - CADASTRO")
         escreval("2 - VENDAS")
         escreval("3 - RELATÓRIOS")
+        escreval("4 - ALTERAR PRODUTO")
+        escreval("5 - INDICE DE PRODUTOS")
         escreval("0 - SAIR")
         escreval()
         escreva("Escolha uma opção: ")
@@ -39,59 +41,53 @@ inicio
 
         escolha (opc)
 
-            // =============================================
-            //              CADASTRO DE PRODUTOS
-            // =============================================
-
+            // --- CADASTRO ---
             caso 1
+                limpatela
                 escreval("============ CADASTRO DE PRODUTOS ============")
+                totalProdutos <- totalProdutos + 1
                 escreva("Nome do produto: ")
                 leia(nomeProduto[totalProdutos])
                 escreva("Quantidade: ")
                 leia(qtdProduto[totalProdutos])
                 escreva("Valor unitário: R$ ")
                 leia(valorProduto[totalProdutos])
-                escreval()
+
                 limpatela
                 escreval("===============================")
                 escreval("Produto cadastrado com sucesso!")
                 escreval("===============================")
-                totalProdutos <- totalProdutos + 1
                 escreval()
 
-            // =============================================
-            //                    VENDAS
-            // =============================================
-
+            // --- VENDAS ---
             caso 2
-                se (totalProdutos = 1) entao
-                    limpatela
-                    escreval("Nâo há nenhum produto no estoque!")
+                limpatela
+                se (totalProdutos = 0) entao
+                    escreval("Não há nenhum produto no estoque!")
                 senao
                     escreval("=== REALIZAR VENDA ===")
-                    para i de 1 ate totalProdutos - 1 faca
-                        escreval(i, " - ", nomeProduto[i], " (Qtd: ", qtdProduto[i], ", Valor: R$ ", valorProduto[i], ")")
+                    para i de 1 ate totalProdutos faca
+                        escreval(i , " - ", nomeProduto[i], " (Qtd: ", qtdProduto[i], ", Valor: R$ ", valorProduto[i]:2:2, ")")
                     fimpara
 
                     escreval()
                     escreva("Digite o ID do produto: ")
                     leia(i)
 
-                    se (i >= 0) e (i < totalProdutos) entao
+                    se (i >= 1) e (i <= totalProdutos) entao
                         escreva("Quantidade vendida: ")
-                        leia(qtdVendida[totalVendas])
+                        leia(qtdVendida[totalVendas + 1])
 
-                        se (qtdVendida[totalVendas] <= qtdProduto[i]) entao
+                        se (qtdVendida[totalVendas + 1] <= qtdProduto[i]) entao
+                            qtdProduto[i] <- qtdProduto[i] - qtdVendida[totalVendas + 1]
 
-                            qtdProduto[i] <- qtdProduto[i] - qtdVendida[totalVendas]
-
-                            nomeVenda[totalVendas] <- nomeProduto[i]
-                            valorVenda[totalVendas] <- qtdVendida[totalVendas] * valorProduto[i]
-                            totalDiario <- totalDiario + valorVenda[totalVendas]
+                            nomeVenda[totalVendas + 1] <- nomeProduto[i]
+                            valorVenda[totalVendas + 1] <- qtdVendida[totalVendas + 1] * valorProduto[i]
+                            totalDiario <- totalDiario + valorVenda[totalVendas + 1]
 
                             escreval()
                             escreval("Venda realizada com sucesso!")
-                            escreval("Valor total da venda: R$ ", valorVenda[totalVendas])
+                            escreval("Valor total da venda: R$ ", valorVenda[totalVendas + 1]:2:2)
 
                             totalVendas <- totalVendas + 1
                         senao
@@ -103,16 +99,14 @@ inicio
                 fimse
                 escreval()
 
-            // =============================================
-            //                  RELATÓRIOS
-            // =============================================
-
+            // --- RELATÓRIOS ---
             caso 3
                 limpatela
                 escreval("============ RELATÓRIOS ============")
                 escreval("1 - Vendas diárias")
                 escreval("2 - Estoque atual")
                 escreval("3 - Produtos para reposição")
+                escreval("0 - Voltar")
                 escreval()
                 escreva("Escolha: ")
                 leia(indiceVenda)
@@ -120,61 +114,135 @@ inicio
 
                 escolha (indiceVenda)
                     caso 1
+                        limpatela
                         escreval("============ RELATÓRIO DE VENDAS ============")
-                        se totalVendas = 1 entao
+                        se totalVendas = 0 entao
                             escreval("Nenhuma venda registrada.")
                         senao
-                            para i de 0 ate totalVendas - 1 faca
-                                escreval(i + 1, " - ", nomeVenda[i], " | Valor: R$ ", valorVenda[i])
+                            para i de 1 ate totalVendas faca
+                                escreval(i, " - ", nomeVenda[i], " | Valor: R$ ", valorVenda[i]:2:2)
                             fimpara
                             escreval("----------------------------------")
-                            escreval("TOTAL VENDIDO NO DIA: R$ ", totalDiario)
+                            escreval("TOTAL VENDIDO NO DIA: R$ ", totalDiario:2:2)
                         fimse
 
                     caso 2
+                        limpatela
                         escreval("============ ESTOQUE ATUAL ============")
-                        se (totalProdutos = 1) entao
+                        se (totalProdutos = 0) entao
                             escreval("Nenhum produto cadastrado.")
                         senao
-                            para i de 0 ate totalProdutos - 1 faca
-                                escreval(i + 1, " - ", nomeProduto[i], " | Qtd: ", qtdProduto[i], " | Valor: R$ ", valorProduto[i])
+                            para i de 1 ate totalProdutos faca
+                                escreval(i, " - ", nomeProduto[i], " | Qtd: ", qtdProduto[i], " | Valor: R$ ", valorProduto[i]:2:2)
                             fimpara
                         fimse
 
                     caso 3
+                        limpatela
                         escreval("=== PRODUTOS PARA REPOSIÇÃO ===")
-                        se totalProdutos = 1 entao
-                            limpatela
-                            escreval()
-                            escreval ("Não há produto no cadastro para reposição")
+                        se (totalProdutos = 0) entao
+                            escreval("Não há produtos cadastrados.")
                         senao
-                            para i de 1 ate totalProdutos - 1 faca
-                            se qtdProduto[i] < 5 entao
-                                escreval(nomeProduto[i], " | Estoque baixo: ", qtdProduto[i])
-                            senao
-                                escreval(nomeProduto[i], " | Estoque está legal | Unidades: ", qtdProduto[i])
-                            fimse
-                        fimpara
+                            para i de 1 ate totalProdutos faca
+                                se qtdProduto[i] < 5 entao
+                                    escreval(nomeProduto[i], " | Estoque baixo: ", qtdProduto[i])
+                                senao
+                                    escreval(nomeProduto[i], " | Estoque está legal | Unidades: ", qtdProduto[i])
+                                fimse
+                            fimpara
                         fimse
+
+                    caso 0
+                        escreval("Voltando ao menu principal...")
+
+                    outrocaso
+                        escreval("Opção inválida!")
                 fimescolha
                 escreval()
 
-            // =============================================
-            //                      SAIR
-            // =============================================
+            // --- ALTERAR PRODUTO ---
+            caso 4
+                limpatela
+                se (totalProdutos = 0) entao
+                    escreval("Nenhum produto cadastrado para alterar.")
+                senao
+                    escreval("=== PRODUTOS CADASTRADOS ===")
+                    para i de 1 ate totalProdutos faca
+                        escreval(i, " - ", nomeProduto[i], " | Qtd: ", qtdProduto[i], " | Valor: R$ ", valorProduto[i]:2:2)
+                    fimpara
 
+                    escreval()
+                    escreva("Digite o ID do produto que deseja alterar (0 para cancelar): ")
+                    leia(i)
+
+                    se (i = 0) entao
+                        escreval("Alteração cancelada.")
+                    senao
+                        se (i >= 1) e (i <= totalProdutos) entao
+                            escreval()
+                            escreval("1 - Alterar Nome")
+                            escreval("2 - Alterar Quantidade")
+                            escreval("3 - Alterar Valor")
+                            escreval("0 - Sair")
+                            escreval()
+                            escreva("Escolha: ")
+                            leia(opc)
+
+                            escolha (opc)
+                                caso 1
+                                    escreval()
+                                    escreval("Nome Atual: ", nomeProduto[i])
+                                    escreva("Novo nome: ")
+                                    leia(nomeProduto[i])
+                                caso 2
+                                    escreval()
+                                    escreval("Quantidade Atual: ", qtdProduto[i])
+                                    escreva("Nova quantidade: ")
+                                    leia(qtdProduto[i])
+                                caso 3
+                                    escreval()
+                                    escreval("Valor Atual: R$ ", valorProduto[i]:2:2)
+                                    escreva("Novo valor: R$ ")
+                                    leia(valorProduto[i])
+                                caso 0
+                                    limpatela
+                                    escreval("Alteração cancelada.")
+                                outrocaso
+                                    escreval("Opção inválida!")
+                            fimescolha
+
+                            escreval()
+                            escreval("Produto alterado com sucesso!")
+                        senao
+                            escreval("ID inválido!")
+                        fimse
+                    fimse
+                fimse
+
+            // --- INDICE DE PRODUTOS ---
+            caso 5
+                limpatela
+                escreval("========== ÍNDICE DE PRODUTOS ============ ")
+                se (totalProdutos = 0) entao
+                    escreval("Nenhum produto cadastrado.")
+                senao
+                    para i de 1 ate totalProdutos faca
+                        escreval(i, " - ", nomeProduto[i])
+                    fimpara
+                fimse
+                escreval("PRESSIONE ENTER PARA CONTINUAR")
+                leia()
+
+            // --- SAIR ---
             caso 0
                 limpatela
                 escreval("Saindo do programa...")
                 saida <- 0
 
-            // =============================================
-            //                 OPÇÃO INVALIDA
-            // =============================================
-
             outrocaso
-                escreval("Opção invalida! Tente novamente")
+                escreval("Opção inválida! Tente novamente.")
+
         fimescolha
     fimenquanto
-
 fimalgoritmo
+
